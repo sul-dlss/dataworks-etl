@@ -2,13 +2,13 @@
 http_interactions:
 - request:
     method: get
-    uri: https://api.openalex.org/works?cursor=*&filter=cites:W4398887383,type:!dataset%7Cdatabase%7Csoftware&per-page=200&select=id,doi,ids
+    uri: https://api.openalex.org/works?cursor=*&filter=cites:W4398887383,type:!dataset%7Csoftware&per-page=200&select=id,doi,ids
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.14.0
+      - Faraday v2.15.1
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -19,7 +19,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Thu, 20 Nov 2025 22:32:39 GMT
+      - Fri, 04 Dec 2026 21:49:40 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -27,101 +27,69 @@ http_interactions:
       Connection:
       - keep-alive
       Cf-Ray:
-      - 9a1b6788ff86f4b9-DEN
+      - a64e05b868c1d313-MCI
       Cf-Cache-Status:
       - DYNAMIC
       Access-Control-Allow-Origin:
       - "*"
-      Vary:
-      - accept-encoding
       Server:
       - cloudflare
       Via:
-      - 1.1 heroku-router
+      - 2.0 heroku-router
+      X-Ratelimit-Cost-Usd:
+      - '0.0001'
+      X-Ratelimit-Credits-Used:
+      - '1'
+      X-Ratelimit-Limit:
+      - '1000'
+      X-Ratelimit-Limit-Usd:
+      - '0.1'
+      X-Ratelimit-Onetime-Remaining:
+      - '0'
+      X-Ratelimit-Prepaid-Remaining-Usd:
+      - '0'
+      X-Ratelimit-Remaining:
+      - '999'
+      X-Ratelimit-Remaining-Usd:
+      - '0.0999'
+      X-Ratelimit-Reset:
+      - '7820'
       Access-Control-Allow-Headers:
-      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
       Access-Control-Allow-Methods:
-      - GET, HEAD, POST, OPTIONS
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
       Access-Control-Expose-Headers:
-      - Cache-Control, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, Retry-After
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
       Nel:
       - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
-      Ratelimit-Limit:
-      - '5'
-      Ratelimit-Remaining:
-      - '9'
-      Ratelimit-Reset:
-      - '1'
       Report-To:
-      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=OFNVzqGmjrXyNtlCFs9CyjLPd4NPLTtjgDog0bamebk%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1763677958"}],"max_age":3600}'
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=UC5tHavdg48hWkr6c06qnc8OZciJR%2FO%2FqxORQ9Ry8wk%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1796420980"}],"max_age":3600}'
       Reporting-Endpoints:
-      - heroku-nel="https://nel.heroku.com/reports?s=OFNVzqGmjrXyNtlCFs9CyjLPd4NPLTtjgDog0bamebk%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1763677958"
+      - heroku-nel="https://nel.heroku.com/reports?s=UC5tHavdg48hWkr6c06qnc8OZciJR%2FO%2FqxORQ9Ry8wk%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1796420980"
     body:
       encoding: ASCII-8BIT
-      string: '{"meta":{"count":1,"db_response_time_ms":1156,"page":null,"per_page":200,"next_cursor":"Ils5OS4wLCAxMSwgJ2h0dHBzOi8vb3BlbmFsZXgub3JnL1czMTcxOTg3MTAzJ10i","groups_count":null},"results":[{"id":"https://openalex.org/W3171987103","doi":"https://doi.org/10.1017/xps.2021.16","ids":{"openalex":"https://openalex.org/W3171987103","doi":"https://doi.org/10.1017/xps.2021.16","mag":"3171987103"},"type":"article"}],"group_by":[]}
-
-        '
-  recorded_at: Thu, 20 Nov 2025 22:32:39 GMT
-- request:
-    method: get
-    uri: https://api.openalex.org/works?cursor=Ils5OS4wLCAxMSwgJ2h0dHBzOi8vb3BlbmFsZXgub3JnL1czMTcxOTg3MTAzJ10i&filter=cites:W4398887383,type:!dataset%7Cdatabase%7Csoftware&per-page=200&select=id,doi,ids
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.14.0
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Date:
-      - Thu, 20 Nov 2025 22:32:42 GMT
-      Content-Type:
-      - application/json
-      Transfer-Encoding:
-      - chunked
-      Connection:
-      - keep-alive
-      Cf-Ray:
-      - 9a1b67926eb9d318-MCI
-      Cf-Cache-Status:
-      - DYNAMIC
-      Access-Control-Allow-Origin:
-      - "*"
-      Vary:
-      - accept-encoding
-      Server:
-      - cloudflare
-      Via:
-      - 1.1 heroku-router
-      Access-Control-Allow-Headers:
-      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type
-      Access-Control-Allow-Methods:
-      - GET, HEAD, POST, OPTIONS
-      Access-Control-Expose-Headers:
-      - Cache-Control, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, Retry-After
-      Nel:
-      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
-      Ratelimit-Limit:
-      - '5'
-      Ratelimit-Remaining:
-      - '9'
-      Ratelimit-Reset:
-      - '1'
-      Report-To:
-      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=VmLsOR2EOjNbXY4eBNbCWfAFCs8f1qhIEFoiqXKw%2FYE%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1763677960"}],"max_age":3600}'
-      Reporting-Endpoints:
-      - heroku-nel="https://nel.heroku.com/reports?s=VmLsOR2EOjNbXY4eBNbCWfAFCs8f1qhIEFoiqXKw%2FYE%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1763677960"
-    body:
-      encoding: ASCII-8BIT
-      string: '{"meta":{"count":1,"db_response_time_ms":571,"page":null,"per_page":200,"next_cursor":null,"groups_count":null},"results":[],"group_by":[]}
-
-        '
-  recorded_at: Thu, 20 Nov 2025 22:32:42 GMT
-recorded_with: VCR 6.3.1
+      string: '{"meta": {"notice": "No API key, so this request shares one free daily
+        budget ($0.10) with everyone on your network''s IP address. Get a free key
+        with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY
+        to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys
+        with {\"email\": \"<your user''s email>\"}; we email them a link, and the
+        key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+        "count": 1, "db_response_time_ms": 54, "page": null, "per_page": 200, "next_cursor":
+        null, "groups_count": null, "x_query": {"oql": "get works citing (W4398887383)
+        where type is not ([dataset](dataset) or [software](software))", "x_new_oql":
+        "get works citing (W4398887383) where type is not ([dataset](dataset) or [software](software))",
+        "oqo": {"get_rows": "works", "filter_rows": [{"column_id": "referenced_works",
+        "value": "W4398887383"}, {"column_id": "type", "value": "dataset", "is_negated":
+        true}, {"column_id": "type", "value": "software", "is_negated": true}]}, "url":
+        "/works?filter=referenced_works:W4398887383,type:%21dataset,type:%21software&per_page=200&cursor=%2A",
+        "order": "most cited (age-adjusted) first", "order_default": true}, "cost_usd":
+        0.0001}, "results": [{"id": "https://openalex.org/W3171987103", "doi": "https://doi.org/10.1017/xps.2021.16",
+        "ids": {"openalex": "https://openalex.org/W3171987103", "doi": "https://doi.org/10.1017/xps.2021.16",
+        "mag": "3171987103"}}], "group_by": []}'
+  recorded_at: Fri, 04 Dec 2026 21:49:40 GMT
+recorded_with: VCR 6.4.1

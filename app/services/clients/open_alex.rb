@@ -86,7 +86,7 @@ module Clients
     def query_relationship_params(cursor:, relationship:, id:)
       {
         cursor: cursor,
-        filter: "#{relationship}:#{id},type:!dataset|database|software",
+        filter: "#{relationship}:#{id},type:!dataset|software",
         'per-page': page_size,
         select: 'id,doi,ids'
       }
