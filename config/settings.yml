@@ -17,7 +17,7 @@ solr:
 redivis:
   api_token: ~
   ignore:
-    - ~
+    - phsdata.co_apcd_2012_2024:6zt0:v1_0
   suppress:
     - ~
 
@@ -25,6 +25,7 @@ zenodo:
 #   api_token: ~
   ignore:
     - 10.5281/zenodo.23351848
+    - 10.5281/zenodo.21419760
 
 datacite:
   username: ~
@@ -173,6 +174,13 @@ datacite:
     - 10.26093/cds/vizier/be-5a-3t
     - 10.26093/cds/vizier/bj-29-sh
     - 10.26093/cds/vizier/bc-p7/lif
+    # Additional errors Dec 2026
+    - 10.57761/36wy-0443
+    - 10.5069/g9tt4p3s
+    - 10.5069/g9wq0202
+    - 10.5069/g9nv9gfg
+    - 10.48324/dandi.000559/0.261113.1911
+    - 10.7804/cses.module6.2026-11-17
   suppress:
     # Datasets we do not want to bring in from Redivis instances through any queries
     # Shah Lab
@@ -360,6 +368,11 @@ searchworks:
     - '13650247'
     - '13648508'
     - '13641651'
+    # Additional errors captured in 12 26
+    - in00001523246
+    - in00001523221
+    - in00001523181
+    - in00001523203
 
 dataverse:
   api_token: ~
