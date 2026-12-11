@@ -24,8 +24,8 @@ redivis:
 zenodo:
 #   api_token: ~
   ignore:
-    - 23351848
-    - 21419760
+    - '23351848'
+    - '21419760'
 
 datacite:
   username: ~
