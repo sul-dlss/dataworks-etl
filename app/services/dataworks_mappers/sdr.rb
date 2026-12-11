@@ -223,20 +223,20 @@ module DataworksMappers
           relation_type:,
           related_item_identifier: {
             related_item_identifier: identifier&.identifier || resource.url,
-            related_item_identifier_type: identifier&.type || ('URL' if resource.url?)
+            related_item_identifier_type: identifier&.scheme || ('URL' if resource.url?)
           }.compact_blank
         }.compact_blank
       end
 
       # RelatedIdentifier form; must have an ID
       def as_related_identifier
-        return if identifier&.value.blank?
+        return if identifier&.to_s.blank?
 
         {
           relation_type:,
           resource_type_general:,
           related_identifier: identifier.identifier,
-          related_identifier_type: identifier.type
+          related_identifier_type: identifier.scheme
         }.compact_blank
       end
 
@@ -244,7 +244,7 @@ module DataworksMappers
 
       attr_reader :resource
 
-      # cocina_display 2.x's RelatedResource#to_s falls back to a URL or a
+      # cocina_display's RelatedResource#to_s falls back to a URL or a
       # generic type label but no longer to citation/note text, so for resources
       # that only have descriptive text (no title, URL, or identifier) we surface
       # a preferred citation or note value ourselves.
@@ -268,7 +268,7 @@ module DataworksMappers
       # Items deposited using H3 may have dataCiteRelationType populated, but
       # if not, we need to convert using the lookup table
       def relation_type
-        resource.cocina_doc.dig('description', 'dataCiteRelationType') || RELATION_TYPES.fetch(resource.type, nil)
+        resource.cocina.dig('description', 'dataCiteRelationType') || RELATION_TYPES.fetch(resource.type, nil)
       end
 
       # Items deposited using H3 may have DataCite resource type populated
@@ -472,8 +472,8 @@ module DataworksMappers
         contributor.affiliations.map do |affiliation|
           {
             name: affiliation.to_s,
-            affiliation_identifier: affiliation.identifiers.first&.uri,
-            affiliation_identifier_scheme: affiliation.identifiers.first&.type,
+            affiliation_identifier: affiliation.identifiers.first&.url,
+            affiliation_identifier_scheme: affiliation.identifiers.first&.scheme,
             scheme_uri: affiliation.identifiers.first&.scheme_uri
           }.compact_blank
         end.compact
@@ -482,8 +482,8 @@ module DataworksMappers
       def name_identifiers
         contributor.identifiers.map do |id|
           {
-            name_identifier: id.uri,
-            name_identifier_scheme: id.type,
+            name_identifier: id.url,
+            name_identifier_scheme: id.scheme,
             scheme_uri: id.scheme_uri
           }.compact_blank
         end.compact
