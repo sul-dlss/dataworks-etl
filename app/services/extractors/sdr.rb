@@ -36,7 +36,7 @@ module Extractors
       Clients::ListResult.new(
         id: source.bare_druid,
         modified_token: source.modified_time,
-        source: source.cocina_doc
+        source: source.cocina
       )
     end
 

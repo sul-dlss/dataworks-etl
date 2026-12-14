@@ -55,7 +55,7 @@ class SdrConsumer < Racecar::Consumer
   def update_item(druid)
     record = cocina_record(druid)
     return process_skip(druid, reason: 'No public Cocina record') if record.blank?
-    return process_skip(druid, reason: 'Object rights are dark') if record.dark_access?
+    return process_skip(druid, reason: 'Object rights are dark') if record.access.dark_access?
     return process_skip(druid, reason: 'Not a self-deposit dataset') unless self_deposit_dataset?(record)
 
     process_update(druid, record: record)
@@ -103,7 +103,7 @@ class SdrConsumer < Racecar::Consumer
   def update_dataset_record(druid, record:)
     dataset_record = DatasetRecord.find_or_initialize_by(provider: 'sdr', dataset_id: druid)
     dataset_record.dataset_record_set_ids = [dataset_record_set.id]
-    dataset_record.source = record.cocina_doc
+    dataset_record.source = record.cocina
     dataset_record.modified_token = record.modified_time
     dataset_record.doi = record.doi
     dataset_record.save!

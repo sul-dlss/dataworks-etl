@@ -538,7 +538,7 @@ RSpec.describe DataworksMappers::Sdr do
     end
   end
 
-  # cocina_display 2.x's RelatedResource#to_s no longer falls back to note text,
+  # cocina_display's RelatedResource#to_s no longer falls back to note text,
   # so we surface the preferred citation ourselves. See sul-dlss/dataworks-etl#607.
   context 'when a related resource only has a preferred citation' do
     before do
@@ -561,6 +561,23 @@ RSpec.describe DataworksMappers::Sdr do
           ],
           relation_type: 'IsReferencedBy'
         }
+      )
+    end
+  end
+
+  context 'when a related resource identifier only has a URI' do
+    before do
+      source['description']['relatedResource'] = [
+        {
+          'type' => 'referenced by',
+          'identifier' => [{ 'type' => 'doi', 'uri' => 'https://doi.org/10.1234/5678' }]
+        }
+      ]
+    end
+
+    it 'maps the related identifier from the URI' do
+      expect(metadata[:related_identifiers]).to include(
+        hash_including(related_identifier: '10.1234/5678', related_identifier_type: 'DOI')
       )
     end
   end
